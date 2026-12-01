@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Api\Concerns\BuildsMapQuery;
+use App\Models\ProgrammeEntry;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use OpenApi\Attributes as OA;
@@ -71,7 +72,10 @@ class MapEntryController extends Controller
         // Partition the cache by org for anyone confined to one (not just
         // member_org — any custom org-bound role) so results never leak
         // across organisations that happen to share the "not staff" bucket.
-        $cacheKey = 'map:entries:'
+        // The version changes whenever a programme entry is saved/deleted
+        // (see ProgrammeEntry::booted), so a newly submitted entry shows on
+        // the map immediately instead of after the 5-minute cache expires.
+        $cacheKey = 'map:entries:v' . Cache::get(ProgrammeEntry::MAP_CACHE_VERSION_KEY, 0) . ':'
             . ($user->hasOrganisationWideAccess() ? 'staff' : 'org_' . $user->organisation_id)
             . ':' . md5(json_encode($request->query()));
 

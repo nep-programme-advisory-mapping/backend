@@ -178,13 +178,11 @@ class ProgrammeEntryController extends Controller
 
         // A user who belongs to an organisation always creates for that
         // organisation (StoreProgrammeEntryRequest prohibits them from
-        // sending organisation_id themselves). A user with no organisation —
-        // staff creating an entry on an org's behalf — always creates as a
-        // draft, since the org itself reviews and submits.
+        // sending organisation_id themselves). Staff (organisation-wide
+        // access) create on an org's behalf and, like org users, may either
+        // save a draft or submit ("Finish & save").
         if (! $user->hasOrganisationWideAccess()) {
             $validated['organisation_id'] = $user->organisation_id;
-        } else {
-            $validated['is_submitted'] = false;
         }
 
         $entry = ProgrammeEntry::create($validated);
@@ -276,14 +274,7 @@ class ProgrammeEntryController extends Controller
                 'message' => 'You are not authorized to update this entry.',
             ], 403);
         }
-        $user = $request->user();
         $validated = $request->validated();
-
-        // Staff (no organisation of their own) cannot submit on behalf of
-        // an org — force draft, same rule as store().
-        if ($user->hasOrganisationWideAccess()) {
-            $validated['is_submitted'] = false;
-        }
 
         $programmeEntry->update($validated);
 

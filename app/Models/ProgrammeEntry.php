@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 
 class ProgrammeEntry extends Model
 {
@@ -52,7 +53,14 @@ class ProgrammeEntry extends Model
                 $entry->last_updated_by = Auth::id();
             }
         });
+
+        // Invalidate cached map results (MapEntryController) on any change.
+        $bumpMapCache = fn () => Cache::forever(self::MAP_CACHE_VERSION_KEY, (string) now()->getTimestampMs());
+        static::saved($bumpMapCache);
+        static::deleted($bumpMapCache);
     }
+
+    public const MAP_CACHE_VERSION_KEY = 'map:entries:version';
 
    
     public function organisation()

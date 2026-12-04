@@ -26,9 +26,19 @@ class StoreOrganisationRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'contact_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:organisations,email'],
-            'member_since' => ['required', 'integer', 'min:1900', 'max:' . (int) date('Y') + 1],
+            'website' => ['nullable', 'string', 'max:255', 'url:http,https'],
+            'short_description' => ['nullable', 'string', 'max:500'],
+            'member_since' => ['nullable', 'integer', 'min:1900', 'max:' . (int) date('Y') + 1],
             'status' => ['sometimes', Rule::in(['active', 'inactive'])],
             'logo' => ['sometimes', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'website.url' => 'Enter a valid website address starting with http:// or https://',
+            'short_description.max' => 'Short description may not be longer than 500 characters.',
         ];
     }
 }

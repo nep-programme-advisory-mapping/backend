@@ -51,6 +51,7 @@ class RolePermissionSeeder extends Seeder
         ['name' => 'programmes.create', 'display_name' => 'Create Programmes', 'group' => 'Programmes', 'description' => 'Create programme entries'],
         ['name' => 'programmes.update', 'display_name' => 'Update Programmes', 'group' => 'Programmes', 'description' => 'Update programme entries'],
         ['name' => 'programmes.verify', 'display_name' => 'Verify Programmes', 'group' => 'Programmes', 'description' => 'Verify programme entries'],
+        ['name' => 'programmes.delete', 'display_name' => 'Delete Programmes', 'group' => 'Programmes', 'description' => 'Permanently delete programme entries'],
         // Split from programmes.view: being able to see an entry doesn't
         // imply being able to export it as a PDF — kept as its own
         // permission so an admin can grant/revoke export independently

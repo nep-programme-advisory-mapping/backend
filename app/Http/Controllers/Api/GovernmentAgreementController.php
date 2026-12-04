@@ -125,7 +125,7 @@ class GovernmentAgreementController extends Controller
                 $attributes = [
                     'counterpart_agency' => $row['counterpart_agency'],
                     'status' => $row['status'],
-                    'institution_name' => $row['institution_name'],
+                    'institution_name' => filled($row['institution_name'] ?? null) ? $row['institution_name'] : null,
                     'nature' => $row['nature'],
                 ];
 

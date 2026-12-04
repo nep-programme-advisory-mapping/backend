@@ -20,6 +20,8 @@ use OpenApi\Attributes as OA;
         new OA\Property(property: "name", type: "string", example: "Green Earth Nepal"),
         new OA\Property(property: "contact_name", type: "string", example: "Ram Sharma"),
         new OA\Property(property: "email", type: "string", format: "email", example: "info@greenearth.org"),
+        new OA\Property(property: "website", type: "string", nullable: true, example: "https://www.example.org"),
+        new OAProperty(property: "short_description", type: "string", nullable: true, maxLength: 500, example: "We support community forestry in Cambodia."),
         new OA\Property(property: "member_since", type: "integer", example: 2020),
         new OA\Property(property: "status", type: "string", enum: ["active", "inactive"]),
         new OA\Property(property: "last_inactive_at", type: "string", format: "date-time", nullable: true),
@@ -153,11 +155,13 @@ class OrganisationController extends Controller
             content: new OA\MediaType(
                 mediaType: "multipart/form-data",
                 schema: new OA\Schema(
-                    required: ["name", "contact_name", "email", "member_since"],
+                    required: ["name", "contact_name", "email"],
                     properties: [
                         new OA\Property(property: "name", type: "string", example: "Green Earth Nepal"),
                         new OA\Property(property: "contact_name", type: "string", example: "Ram Sharma"),
                         new OA\Property(property: "email", type: "string", format: "email", example: "info@greenearth.org"),
+                        new OA\Property(property: "website", type: "string", nullable: true, example: "https://www.example.org"),
+                        new OAProperty(property: "short_description", type: "string", nullable: true, maxLength: 500, example: "We support community forestry in Cambodia."),
                         new OA\Property(property: "member_since", type: "integer", example: 2020),
                         new OA\Property(property: "status", type: "string", enum: ["active", "inactive"], example: "active"),
                         new OA\Property(property: "logo", type: "string", format: "binary", description: "Optional logo image (jpg, png, webp, max 10MB)"),
@@ -231,6 +235,8 @@ class OrganisationController extends Controller
                     new OA\Property(property: "name", type: "string", example: "Green Earth Nepal"),
                     new OA\Property(property: "contact_name", type: "string", example: "Ram Sharma"),
                     new OA\Property(property: "email", type: "string", format: "email", example: "info@greenearth.org"),
+                    new OA\Property(property: "website", type: "string", nullable: true, example: "https://www.example.org"),
+                    new OAProperty(property: "short_description", type: "string", nullable: true, maxLength: 500, example: "We support community forestry in Cambodia."),
                     new OA\Property(property: "member_since", type: "integer", example: 2026),
                     new OA\Property(property: "status", type: "string", enum: ["active", "inactive"]),
                 ]

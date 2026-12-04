@@ -47,7 +47,7 @@ class StoreGovernmentAgreementsRequest extends FormRequest
                 $requiredIfSubmitted,
                 Rule::in(['active', 'expired', 'under renewal', 'under negotiation']),
             ],
-            'agreements.*.institution_name' => [$requiredIfSubmitted, 'string', 'max:255'],
+            'agreements.*.institution_name' => ['nullable', 'string', 'max:255'], // optional (client request)
             'agreements.*.nature' => [
                 $requiredIfSubmitted,
                 Rule::in([

@@ -41,7 +41,7 @@ class StoreProgrammeEntryRequest extends FormRequest
             'end_year' => ['nullable', 'integer', 'min:1900', 'max:2100', 'gte:start_year'],
             'ongoing' => ['sometimes', 'boolean'],
             'fte_staff' => [$isPublishing ? 'required' : 'sometimes', 'numeric', 'min:0'],
-            'indirect_beneficiaries' => [$isPublishing ? 'required' : 'sometimes', 'integer', 'min:0'],
+            'indirect_beneficiaries' => ['sometimes', 'nullable', 'integer', 'min:0'], // optional (client request): empty stays empty, never 0
             'direct_beneficiaries' => [$isPublishing ? 'required' : 'sometimes', 'integer', 'min:0'],
             'method' => ['nullable', 'string'],
             'verified_date' => ['nullable', 'date'],

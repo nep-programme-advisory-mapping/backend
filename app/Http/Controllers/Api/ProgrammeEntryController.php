@@ -8,6 +8,7 @@ use App\Http\Requests\StoreProgrammeEntryRequest;
 use App\Http\Requests\UpdateProgrammeEntryRequest;
 use App\Models\Organisation;
 use App\Models\ProgrammeEntry;
+use App\Services\AuditLogger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use OpenApi\Attributes as OA;
@@ -576,6 +577,48 @@ class ProgrammeEntryController extends Controller
         return response()->json([
             'message' => 'Entry verified.',
             'data' => $programmeEntry->fresh(),
+        ]);
+    }
+
+    #[OA\Delete(
+        path: "/programme-entries/{id}",
+        summary: "Permanently delete a programme entry",
+        description: "Deletes the entry and its related data (activities, geography, keywords, collaborations, government agreements). Requires programmes.delete (NEP Admin by default).",
+        security: [["bearerAuth" => []]],
+        tags: ["Programme Entries"],
+        parameters: [
+            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer")),
+        ],
+        responses: [
+            new OA\Response(response: 200, description: "Programme entry deleted"),
+            new OA\Response(response: 401, description: "Unauthenticated"),
+            new OA\Response(response: 403, description: "Forbidden"),
+            new OA\Response(response: 404, description: "Programme entry not found"),
+        ]
+    )]
+    public function destroy(Request $request, ProgrammeEntry $programmeEntry)
+    {
+        // Same two-layer split as verify(): the route permission says "may
+        // delete entries", this scope check says "may touch THIS entry".
+        if (! $this->canManage($request, $programmeEntry)) {
+            return response()->json([
+                'message' => 'You are not authorized to delete this entry.',
+            ], 403);
+        }
+
+        AuditLogger::record($programmeEntry, 'deleted', $request, metadata: [
+            'programme_name' => $programmeEntry->programme_name,
+            'organisation_id' => $programmeEntry->organisation_id,
+            'is_submitted' => (bool) $programmeEntry->is_submitted,
+        ]);
+
+        // Child rows are removed by ON DELETE CASCADE foreign keys; advisory
+        // notes keep their history (programme_entry_id is set to NULL).
+        // The model's deleted() hook refreshes the cached map results.
+        $programmeEntry->delete();
+
+        return response()->json([
+            'message' => 'Programme entry deleted.',
         ]);
     }
 

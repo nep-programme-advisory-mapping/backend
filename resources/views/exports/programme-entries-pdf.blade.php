@@ -277,9 +277,9 @@
                 @php
                     $agreements = $entry->governmentAgreements->map(function ($agreement) {
                         return sprintf(
-                            '%s (%s) - %s [%s]',
+                            '%s%s - %s [%s]',
                             $agreement->counterpart_agency,
-                            $agreement->institution_name,
+                            filled($agreement->institution_name) ? ' (' . $agreement->institution_name . ')' : '',
                             $agreement->status,
                             $agreement->nature
                         );

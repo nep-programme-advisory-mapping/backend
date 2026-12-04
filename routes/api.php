@@ -119,6 +119,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/programme-entries/{programmeEntry}/pdf', [ProgrammeEntryController::class, 'exportPdf'])->middleware('permission:programmes.export');
     Route::post('/programme-entries', [ProgrammeEntryController::class, 'store'])->middleware('permission:programmes.create');
     Route::put('/programme-entries/{programmeEntry}', [ProgrammeEntryController::class, 'update'])->middleware('permission:programmes.update');
+    Route::delete('/programme-entries/{programmeEntry}', [ProgrammeEntryController::class, 'destroy'])->middleware('permission:programmes.delete');
     Route::get('/organisations/{organisation}/programme-entries', [ProgrammeEntryController::class, 'index'])->middleware('permission:programmes.view');
     Route::get('/organisations/{organisation}/programme-entries/pdf', [ProgrammeEntryController::class, 'exportOrganisationProgrammesPdf'])->middleware('permission:programmes.export-all');
 

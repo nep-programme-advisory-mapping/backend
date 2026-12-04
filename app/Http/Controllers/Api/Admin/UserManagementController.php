@@ -338,6 +338,15 @@ class UserManagementController extends Controller
         // though they hold users.update. Profile fields (name/email/password)
         // remain editable on self.
         if ($request->user()->id === $user->id) {
+            // The Edit user form always sends role + status. When they are the
+            // same as now, nothing is being changed — drop them so an Admin
+            // can still fix their own name/email. Only a REAL change is blocked.
+            foreach (['role', 'status'] as $field) {
+                if (array_key_exists($field, $data) && (string) $data[$field] === (string) $user->{$field}) {
+                    unset($data[$field]);
+                }
+            }
+
             $selfRestricted = array_intersect(['role', 'status', 'permissions'], array_keys($data));
             if (! empty($selfRestricted)) {
                 return response()->json([

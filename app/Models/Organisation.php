@@ -15,6 +15,8 @@ class Organisation extends Model
         'name',
         'contact_name',
         'email',
+        'website',
+        'short_description',
         'member_since',
         'status',
         'last_inactive_at',

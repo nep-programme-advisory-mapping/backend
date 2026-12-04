@@ -226,7 +226,10 @@ class User extends Authenticatable
     public static function validationRules(bool $update = false, ?int $userId = null): array
     {
         return [
-            'organisation_id' => [$update ? 'sometimes' : 'nullable', 'exists:organisations,id'],
+            // Organisation is optional (e.g. NEP Admin accounts have none) on
+            // both create AND edit — without 'nullable' on update, saving an
+            // Admin with organisation_id = null failed the exists check.
+            'organisation_id' => ['sometimes', 'nullable', 'exists:organisations,id'],
             'name' => [$update ? 'sometimes' : 'required', 'string', 'max:255'],
             'email' => [
                 $update ? 'sometimes' : 'required',

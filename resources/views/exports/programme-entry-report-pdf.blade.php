@@ -253,12 +253,12 @@
                         </div>
                     </td>
                 </tr>
-                @if($entry->direct_beneficiaries || $entry->indirect_beneficiaries)
+                @if($entry->direct_beneficiaries || !is_null($entry->indirect_beneficiaries))
                 <tr>
                     <td colspan="3" style="padding-top: 8px;">
                         <div class="stat-label">Beneficiaries</div>
                         <div class="stat-value" style="font-weight: 500;">
-                            Direct: <strong>{{ number_format($entry->direct_beneficiaries ?? 0) }}</strong> · Indirect: <strong>{{ number_format($entry->indirect_beneficiaries ?? 0) }}</strong>
+                            Direct: <strong>{{ number_format($entry->direct_beneficiaries ?? 0) }}</strong> · Indirect: <strong>{{ (is_null($entry->indirect_beneficiaries) ? '—' : number_format($entry->indirect_beneficiaries)) }}</strong>
                         </div>
                     </td>
                 </tr>

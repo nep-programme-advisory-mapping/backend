@@ -159,8 +159,10 @@ class MapExportController extends Controller
             )->filter()->unique()->implode('; ');
 
             $agreements = $entry->governmentAgreements->map(fn($a) => sprintf(
-                '%s (%s) - %s [%s]',
-                $a->counterpart_agency, $a->institution_name, $a->status, $a->nature
+                '%s%s - %s [%s]',
+                $a->counterpart_agency,
+                filled($a->institution_name) ? ' (' . $a->institution_name . ')' : '', // institution is optional
+                $a->status, $a->nature
             ))->implode('; ');
 
             fputcsv($handle, [
